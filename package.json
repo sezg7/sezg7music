@@ -1,0 +1,10 @@
+﻿{
+  "name": "sezg7music",
+  "version": "1.0.0",
+  "description": "Sezg7music web DAW demo",
+  "main": "app.js",
+  "scripts": {
+    "start": "npx http-server -c-1 -p 8000"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,25 @@
+﻿# Node / editor / OS / build ignores
+node_modules/
+dist/
+build/
+.vscode/
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment and secrets
+.env
+*.env
+*.key
+*.pem
+*.p12
+
+# Temporary and logs
+*.log
+*.tmp
+tmp*
+*.cache
+
+# OS files
+Thumbs.db

@@ -1,0 +1,173 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>sezg7music</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-main">sezg<span class="brand-seven">7</span>music</div>
+      <div class="brand-sub">Make beats, record & export easily</div>
+    </div>
+    <div class="top-controls">
+      <label class="theme-switch">
+        <input id="themeToggle" type="checkbox" />
+        <span class="label">Dark</span>
+      </label>
+      <div class="auth">
+        <span id="userLabel">Guest</span>
+        <button id="authBtn">Account</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="left">
+      <div class="panel controls">
+        <div class="transport">
+          <button id="playGlobal">Play</button>
+          <button id="stopGlobal">Stop</button>
+          <button id="recordMix">Record Mix</button>
+          <label class="bpm">BPM <input id="bpmInput" type="number" value="120" min="40" max="240"/></label>
+        </div>
+
+        <div class="instruments">
+          <label>Instrument
+            <select id="instrumentSelect">
+              <option value="piano">Piano</option>
+              <option value="plucky">Plucky</option>
+              <option value="strings">Strings</option>
+              <option value="synth">Synth</option>
+              <option value="sample">Sample</option>
+            </select>
+          </label>
+          <input id="sampleUpload" type="file" accept="audio/*" />
+          <div id="sampleList" class="muted" data-selected=""></div>
+        </div>
+
+        <div class="project-tabs">
+          <div class="tab-buttons">
+            <button class="left-tab active" data-tab="projects">Projects</button>
+            <button class="left-tab" data-tab="export">Export</button>
+          </div>
+
+          <div id="tab-projects" class="tab-panel">
+            <h4>Projects</h4>
+            <div class="project-actions">
+              <button id="saveProjectLeft">Save Project</button>
+              <button id="newProjectLeft">New</button>
+            </div>
+            <div id="projectsList" class="projects-list"></div>
+          </div>
+
+          <div id="tab-export" class="tab-panel" style="display:none">
+            <h4>Export / Mix</h4>
+            <div class="export-controls">
+              <button id="startMixLeft">Start Mix</button>
+              <button id="stopMixLeft">Stop Mix</button>
+              <button id="exportAudioLeft">Export WAV</button>
+              <div id="exportStatusLeft" class="muted"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="panel record-left">
+        <h3>Recorder</h3>
+        <div class="record-controls-left">
+          <button id="startMicLeft">Start Mic</button>
+          <button id="stopMicLeft">Stop Mic</button>
+          <div id="recStatusLeft" class="muted"></div>
+        </div>
+        <div id="recordingsLeft" class="recordings-list"></div>
+      </div>
+
+      <div class="panel drums">
+        <div class="drum-header">Drum Pads</div>
+        <div class="pad-grid">
+          <button class="drum-pad" data-drum="kick">Kick</button>
+          <button class="drum-pad" data-drum="snare">Snare</button>
+          <button class="drum-pad" data-drum="hihat">Hi-Hat</button>
+          <button class="drum-pad" data-drum="tom">Tom</button>
+          <button class="drum-pad" data-drum="clap">Clap</button>
+          <button class="drum-pad" data-drum="ride">Ride</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="panel arranger">
+        <div class="arranger-head">
+          <h3>Arranger</h3>
+          <label>Steps <input id="stepsInput" type="number" min="8" max="1024" value="18" /></label>
+        </div>
+
+        <div id="arranger" class="arranger-grid" aria-label="Arranger grid"></div>
+
+        <div class="arranger-hint">Right-click a cell to select, then press a piano key or MIDI note to place it.</div>
+      </div>
+
+      <div class="panel piano-panel">
+        <h3>Piano</h3>
+        <div id="keyboardWrap" class="keyboard-wrap">
+          <div id="keyboard" class="keyboard" role="application" aria-label="Virtual piano"></div>
+        </div>
+        <div class="piano-footer">
+          <div class="keyboard-instructions muted">Play with computer keyboard (A/W/S...) or connect a MIDI device.</div>
+          <div class="piano-controls">
+            <button id="octDown">Oct -</button>
+            <span id="octaveDisplay">0</span>
+            <button id="octUp">Oct +</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel export">
+        <h3>Export / Mix (mirror)</h3>
+        <div class="record-controls">
+          <button id="startMic">Start Mic (mix)</button>
+          <button id="stopMic">Stop Mic</button>
+          <button id="exportAudio">Export WAV</button>
+          <div id="recStatus" class="muted"></div>
+        </div>
+        <div id="recordings" class="recordings-list"></div>
+      </div>
+
+      <div class="panel info">
+        <h4>Help & Tips</h4>
+        <ul>
+          <li>Use the piano or your MIDI device to audition notes.</li>
+          <li>Right-click an arranger cell to select it, then use keyboard/MIDI/piano to set the note.</li>
+          <li>Sign up to save and load projects in your browser (localStorage demo).</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">For creators — <a href="https://github.com/sezg7" target="_blank">@sezg7</a></footer>
+
+  <div id="accountModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button id="closeAccount" class="modal-close">✕</button>
+      <h3>Account</h3>
+      <div class="account-forms">
+        <div class="form-row"><label>Nickname <input id="modalNick" /></label></div>
+        <div class="form-row"><label>Password <input id="modalPass" type="password" /></label></div>
+        <div class="form-row form-actions">
+          <button id="modalSignUp">Sign Up</button>
+          <button id="modalSignIn">Sign In</button>
+          <button id="modalSignOut" style="display:none">Sign Out</button>
+        </div>
+      </div>
+      <div id="modalMsg" class="muted"></div>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
