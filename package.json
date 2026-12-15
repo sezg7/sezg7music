@@ -1,0 +1,11 @@
+{
+  "name": "sezg7music",
+  "version": "3.0.0",
+  "description": "Tarayıcıda çalışan müzik üretim stüdyosu (mini DAW)",
+  "main": "app.js",
+  "scripts": {
+    "start": "npx http-server -c-1 -p 8000"
+  },
+  "keywords": ["daw", "web-audio", "music", "sequencer", "piano-roll"],
+  "license": "MIT"
+}

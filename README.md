@@ -1,0 +1,56 @@
+# sezg7music
+
+Tarayıcıda çalışan, kurulum gerektirmeyen müzik stüdyosu. Hazır parçalarla başla, MIDI klavyeyle çal, notaları düzenle, ses kaydet, tonunu düzelt, mikserle ve WAV olarak dışa aktar.
+
+## Özellikler
+
+- **5 sekme:** Stüdyo, Parçalar, Mikser, Ses laboratuvarı, Ayarlar
+- **13 hazır parça:** lofi, boom bap, house, pop, ambient, trap, synthwave, bossa nova, rock, hicaz, reggae, balad, sinematik. Hepsi kendi tonunda ve ölçeğinde kurulur, notalar sonradan düzenlenebilir
+- **28 enstrüman:** piyano, e-piyano, org, akordeon, yaylılar, gitar, saz, arp, flüt, ney, klarnet, bakır üflemeler, marimba, vibrafon, synth'ler, koro, bas türleri ve daha fazlası
+- **5 davul seti:** standart, 808, akustik, lofi, darbuka
+- **Kalıplar A–D ve şarkı sırası:** her kanalda 4 kalıp, en fazla 16 bölümlük şarkı dizilimi
+- **Müzik teorisi:** ton ve ölçek seçimi (majör, minör, harmonik minör, dorian, mixolydian, pentatonikler, blues, Hicaz). Ölçü dışı satırlar koyulaşır, "Ölçeğe oturt" notaları çeker. Do Re Mi ya da C D E adlandırması. A4 referansı 415–466 Hz
+- **Akor aracı:** tonun akorlarını tek tıkla yerleştir. Parçalar sekmesinde akor dizileri, bas hattı ve kurallı melodi üretici
+- **MIDI klavye** (sustain pedalı dahil), bilgisayar klavyesi ve ekran pianosu. Kayıtta geri sayım ve 1/8 ya da 1/16 hizalama
+- **Mikser:** kanal başına ses, pan, reverb, delay, mute, solo ve seviye göstergeleri
+- **Enstrüman tasarımı:** dalga, zarf, filtre, vibrato ve bozma ayarlarıyla kendi sesini yap
+- **Ses laboratuvarı:** mikrofon ve mix kaydı, ses dosyası yükleme, ters çevirme, ses kanalına klip ekleme, sample olarak çalma
+- **Ton düzeltme (autotune):** seçili ton ve ölçeğe göre, düzeltme miktarı ve hızı ayarlı. Canlı akort cihazı da var
+- **WAV dışa aktarma**, proje kaydetme ve JSON içe/dışa aktarma, otomatik kayıt
+- Açık/koyu tema ve altı vurgu rengi
+
+## Kısayollar
+
+| Tuş | İş |
+|---|---|
+| `A W S E D F T G Y H U J K O L P ;` | piyano tuşları (davul kanalında A S D F G H J K) |
+| `Z` / `X` | oktav aşağı / yukarı |
+| `Ctrl + Z` | geri al |
+| Boşluk | çal / duraklat |
+
+## Çalıştırma
+
+Hiçbir şey kurman gerekmez. `index.html` dosyasını Chrome, Edge ya da Firefox'ta aç. MIDI için Chrome ya da Edge gerekir.
+
+GitHub Pages için depo ayarlarında Pages kaynağını `main` dalı olarak seç.
+
+## Yapı
+
+```
+index.html      sayfa
+style.css       görünüm
+js/theory.js    nota, ölçek, akor ve melodi kuralları
+js/sound.js     enstrümanlar, davul setleri, ton düzeltme
+js/library.js   hazır parçalar, akor dizileri, davul kalıpları
+js/app.js       arayüz ve çalma motoru
+```
+
+## Bilmen gerekenler
+
+- Ton düzeltme kaydedilmiş sesler üzerinde çalışır, canlı mikrofonda gerçek zamanlı değildir. Canlı olarak yalnızca akort cihazı vardır.
+- Hicaz 12 sesli eşit düzene yaklaştırılmıştır. Mikrotonlar (koma) çalınmaz. Ney ve saz yaklaşık sentezdir.
+- Kayıtlar, yüklenen sesler ve klipler sayfa yenilenince kaybolur. Notalar ve ayarlar tarayıcıda otomatik saklanır.
+
+## Lisans
+
+MIT
