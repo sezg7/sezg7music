@@ -1,55 +1,55 @@
 # sezg7music
 
-**Canlı Demo:** [sezg7.github.io/sezg7music](https://sezg7.github.io/sezg7music/)
+**Live Demo:** [sezg7.github.io/sezg7music](https://sezg7.github.io/sezg7music/)
 
-Tarayıcıda çalışan, kurulum gerektirmeyen müzik üretim stüdyosu (mini DAW). Hazır parçalarla başla, MIDI veya bilgisayar klavyesiyle çal, notaları düzenle, ses kaydet, tonunu düzelt, mikserle ve WAV olarak dışa aktar.
+A browser-based, zero-installation music production studio (mini DAW). Start with built-in tracks, play with a MIDI or computer keyboard, edit notes, record audio, apply pitch correction, mix channels, and export as WAV.
 
-## Hikayesi
+## Story
 
-Bu proje benim ilk projemdi; ilk sürümünü **Aralık 2025**'te yaptım. Zamanla hem görünümünü hem de özelliklerini baştan sona yenileyerek çok daha kapsamlı, modern bir stüdyo arayüzüne taşıdım.
+This was my very first project, originally created in **December 2025**. Over time, I completely redesigned both its interface and feature set, evolving it into a much more capable and modern studio experience.
 
-## Özellikler
+## Features
 
-- **5 sekme:** Stüdyo, Parçalar, Mikser, Ses laboratuvarı, Ayarlar
-- **13 hazır parça:** lofi, boom bap, house, pop, ambient, trap, synthwave, bossa nova, rock, hicaz, reggae, balad ve sinematik (tümü kendi tonunda ve ölçeğinde açılır, her notası sonradan düzenlenebilir)
-- **28 enstrüman:** piyano, e-piyano, org, akordeon, yaylılar, gitar, saz, arp, flüt, ney, klarnet, bakır üflemeler, marimba, vibrafon, synth'ler, koro, bas türleri ve daha fazlası
-- **5 davul seti:** standart, 808, akustik, lofi ve darbuka
-- **Kalıplar (A–D) ve şarkı sırası:** her kanalda 4 kalıp, en fazla 16 bölümlük şarkı dizilimi
-- **Müzik teorisi ve akor aracı:** ton ve ölçek seçimi (majör, minör, harmonik minör, dorian, mixolydian, pentatonikler, blues, Hicaz), Do Re Mi ya da C D E adlandırması, A4 referansı (415–466 Hz), ölçeğe oturtma ve akor dizileri
-- **MIDI ve klavye desteği:** sustain pedalı dahil MIDI klavye, bilgisayar klavyesi ve ekran piyanosu; kayıtta geri sayım ve 1/8 ya da 1/16 nota hizalama
-- **Mikser ve enstrüman tasarımı:** kanal başına ses, pan, reverb, delay, mute, solo, canlı seviye göstergeleri; dalga, zarf, filtre, vibrato ve sürüş ayarlarıyla kendi sesini tasarlama
-- **Ses laboratuvarı:** mikrofon ve mix kaydı, ses dosyası yükleme, ters çevirme, ses kanalına klip ekleme, ton düzeltme (autotune) ve canlı akort cihazı
-- **Dışa aktarma ve yedekleme:** WAV dışa aktarma, tarayıcıda otomatik kayıt, proje kaydetme, JSON içe/dışa aktarma, açık/koyu tema ve 6 vurgu rengi
+- **5 tabs:** Studio, Tracks, Mixer, Sound Lab, Settings
+- **13 built-in tracks:** lofi, boom bap, house, pop, ambient, trap, synthwave, bossa nova, rock, hicaz, reggae, ballad, and cinematic (each opens in its own key and scale, with every note editable)
+- **28 instruments:** piano, e-piano, organ, accordion, strings, guitar, saz, harp, flute, ney, clarinet, brass, marimba, vibraphone, synths, choir, bass types, and more
+- **5 drum kits:** standard, 808, acoustic, lofi, and darbuka
+- **Patterns (A–D) and song arrangement:** 4 patterns per channel, song sequencing up to 16 sections
+- **Music theory and chord tool:** key and scale selection (major, minor, harmonic minor, dorian, mixolydian, pentatonics, blues, Hicaz), Do Re Mi or C D E notation, A4 reference tuning (415–466 Hz), scale snapping, and chord progressions
+- **MIDI and keyboard support:** MIDI keyboard (including sustain pedal), computer keyboard, and on-screen piano; count-in and 1/8 or 1/16 note quantization during recording
+- **Mixer and instrument designer:** per-channel volume, pan, reverb, delay, mute, solo, live level meters; custom sound design with waveform, envelope, filter, vibrato, and drive controls
+- **Sound Lab:** microphone and mix recording, audio file upload, reverse, adding clips to audio tracks, pitch correction (autotune), and live tuner
+- **Export and backup:** WAV export, browser auto-save, project saving, JSON import/export, light/dark theme, and 6 accent colors
 
-## Kısayollar
+## Shortcuts
 
-| Tuş | İşlev |
+| Key | Action |
 |---|---|
-| `A W S E D F T G Y H U J K O L P ;` | Piyano tuşları (davul kanalında `A S D F G H J K`) |
-| `Z` / `X` | Oktav aşağı / yukarı |
-| `Ctrl + Z` | Geri al |
-| `Boşluk` | Çal / duraklat |
+| `A W S E D F T G Y H U J K O L P ;` | Piano keys (on drum track: `A S D F G H J K`) |
+| `Z` / `X` | Octave down / up |
+| `Ctrl + Z` | Undo |
+| `Space` | Play / pause |
 
-## Çalıştırma
+## Running the App
 
-Hiçbir şey kurman gerekmez. Doğrudan [sezg7.github.io/sezg7music](https://sezg7.github.io/sezg7music/) adresinden veya `index.html` dosyasını Chrome, Edge ya da Firefox'ta açarak kullanabilirsin. *(MIDI klavye desteği için Chrome veya Edge gerekir.)*
+No setup required. Open [sezg7.github.io/sezg7music](https://sezg7.github.io/sezg7music/) directly, or open `index.html` in Chrome, Edge, or Firefox. *(Chrome or Edge is required for Web MIDI support.)*
 
-## Dosya Yapısı
+## File Structure
 
-- `index.html` — arayüz ve sayfa yapısı
-- `style.css` — tema ve görünüm
-- `theory.js` — nota, ölçek, akor ve melodi kuralları
-- `sound.js` — Web Audio sentez motoru, enstrümanlar, davul setleri ve ton düzeltme
-- `library.js` — hazır parçalar, akor dizileri ve davul kalıpları
-- `app.js` — arayüz kontrolleri ve çalma motoru
+- `index.html` — interface and page structure
+- `style.css` — theme and layout
+- `theory.js` — note, scale, chord, and melody rules
+- `sound.js` — Web Audio synthesis engine, instruments, drum kits, and pitch correction
+- `library.js` — built-in tracks, chord progressions, and drum patterns
+- `app.js` — UI controls and playback engine
 
-## Bilmen Gerekenler
+## Good to Know
 
-- Tüm sesler tarayıcı içinde Web Audio API ile üretilir; sunucuya hiçbir veri gönderilmez.
-- Ton düzeltme kaydedilmiş sesler üzerinde çalışır, canlı mikrofonda gerçek zamanlı değildir (canlı olarak yalnızca akort cihazı vardır).
-- Hicaz ölçeği 12 sesli eşit düzene yaklaştırılmıştır; mikrotonlar (koma) çalınmaz.
-- Kaydedilen veya yüklenen ses klipleri sayfa yenilenince sıfırlanır; notalar ve ayarlar tarayıcıda otomatik saklanır.
+- All audio is synthesized locally in the browser using the Web Audio API; no data is sent to any server.
+- Pitch correction works on recorded audio rather than real-time microphone input (only the tuner runs live).
+- The Hicaz scale is approximated to 12-tone equal temperament; microtones (komma) are not played.
+- Recorded or uploaded audio clips reset when the page is refreshed; notes and settings are saved automatically in the browser.
 
-## Lisans
+## License
 
 MIT
