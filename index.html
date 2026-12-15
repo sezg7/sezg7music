@@ -1,173 +1,246 @@
-﻿<!doctype html>
-<html lang="en">
+<!doctype html>
+<html lang="tr">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>sezg7music</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<meta name="description" content="Tarayıcıda müzik üretim stüdyosu: hazır parçalarla başla, MIDI klavyeyle çal, notaları düzenle, ses kaydet, ton düzelt, mikserle ve WAV olarak dışa aktar.">
+<meta name="theme-color" content="#071116">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-main">sezg<span class="brand-seven">7</span>music</div>
-      <div class="brand-sub">Make beats, record & export easily</div>
+<div class="app">
+
+<header class="top">
+  <div class="brand"><div class="logo">sezg<b>7</b>music</div><div class="tag">sıfırdan parça kur, düzenle, dışa aktar</div></div>
+  <div class="transport" role="group" aria-label="Oynatma">
+    <button id="btnPlay" class="tbtn play" aria-label="Çal"><svg viewBox="0 0 24 24" id="icoPlay"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+    <button id="btnStop" class="tbtn" aria-label="Durdur ve başa sar"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button>
+    <button id="btnRec" class="tbtn rec" aria-pressed="false" aria-label="Kayda hazırla"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/></svg></button>
+    <div class="clock" id="clock" title="ölçü . vuruş . adım">1 . 1 . 1</div>
+  </div>
+  <div class="settings">
+    <label class="fld">Tempo <input id="bpm" type="number" min="40" max="220" value="88"></label>
+    <label class="fld">Ton <select id="keySel" aria-label="Ton"></select></label>
+    <label class="fld">Ölçek <select id="scaleSel" aria-label="Ölçek"></select></label>
+    <div class="fld">Ölçü <div class="seg" id="barsSeg"><button data-bars="1">1</button><button data-bars="2">2</button><button data-bars="3">3</button><button data-bars="4">4</button></div></div>
+    <label class="fld">Swing <input id="swing" type="range" min="0" max="50" value="14"></label>
+    <span class="midi-st" id="midiSt">MIDI</span>
+    <button id="btnMetro" class="chip" aria-pressed="false">Metronom</button>
+    <button id="btnWavTop" class="chip" title="Şarkıyı WAV dosyasına çevir">WAV</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="Bölümler">
+  <button data-tab="studio" role="tab">Stüdyo</button>
+  <button data-tab="parcalar" role="tab">Parçalar</button>
+  <button data-tab="mikser" role="tab">Mikser</button>
+  <button data-tab="lab" role="tab">Ses laboratuvarı</button>
+  <button data-tab="ayarlar" role="tab">Ayarlar</button>
+</nav>
+
+<!-- ============ STÜDYO ============ -->
+<div class="tabpanel" id="tab-studio">
+  <section class="panel songbar">
+    <div class="sb-row">
+      <span class="lbl">Kalıp</span>
+      <div class="seg patseg" id="patSeg" role="group" aria-label="Düzenlenen kalıp"><button data-pat="0">A</button><button data-pat="1">B</button><button data-pat="2">C</button><button data-pat="3">D</button></div>
+      <label class="fld" style="text-transform:none;letter-spacing:0">Kopyala <select id="patCopyTo"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label>
+      <button class="mini-btn" id="btnPatCopy">Kopyala</button>
+      <button class="mini-btn" id="btnPatClear">Kalıbı boşalt</button>
+      <span class="kitlabel" id="kitLabel" style="margin-left:auto"></span>
     </div>
-    <div class="top-controls">
-      <label class="theme-switch">
-        <input id="themeToggle" type="checkbox" />
-        <span class="label">Dark</span>
-      </label>
-      <div class="auth">
-        <span id="userLabel">Guest</span>
-        <button id="authBtn">Account</button>
-      </div>
+    <div class="sb-row">
+      <span class="lbl">Çalma</span>
+      <div class="seg" id="modeSeg" role="group" aria-label="Çalma biçimi"><button data-mode="loop">Kalıbı döngüle</button><button data-mode="song">Şarkıyı çal</button></div>
+      <div class="chain" id="chain" aria-label="Şarkı sırası"></div>
+      <button class="mini-btn" id="btnChainAdd" title="Seçili kalıbı sona ekle">+ Bölüm</button>
+      <button class="mini-btn" id="btnChainSet" title="Seçili bölümü seçili kalıba ayarla">Bölümü ata</button>
     </div>
-  </header>
+  </section>
 
-  <main class="container">
-    <section class="left">
-      <div class="panel controls">
-        <div class="transport">
-          <button id="playGlobal">Play</button>
-          <button id="stopGlobal">Stop</button>
-          <button id="recordMix">Record Mix</button>
-          <label class="bpm">BPM <input id="bpmInput" type="number" value="120" min="40" max="240"/></label>
-        </div>
+  <section class="panel">
+    <div class="ph"><h3>Aranjman</h3><span class="hint-inline">Bir kanal şeridine tıkla, altta düzenle. Cetvele tıkla, oynatma oraya gitsin.</span>
+      <span style="margin-left:auto;display:flex;gap:8px"><button class="mini-btn" id="btnAddAudio">+ Ses kanalı</button><button class="mini-btn" id="btnAddTrack">+ Kanal</button></span></div>
+    <div class="arrbody">
+      <div class="lanes-col"><div class="lanes-ruler">Kanallar</div><div id="lanes"></div></div>
+      <div class="arrscroll" id="arrScroll"><div class="arrstage"><canvas id="arrCv" aria-label="Aranjman"></canvas><div id="arrPh"></div></div></div>
+    </div>
+  </section>
 
-        <div class="instruments">
-          <label>Instrument
-            <select id="instrumentSelect">
-              <option value="piano">Piano</option>
-              <option value="plucky">Plucky</option>
-              <option value="strings">Strings</option>
-              <option value="synth">Synth</option>
-              <option value="sample">Sample</option>
-            </select>
-          </label>
-          <input id="sampleUpload" type="file" accept="audio/*" />
-          <div id="sampleList" class="muted" data-selected=""></div>
-        </div>
-
-        <div class="project-tabs">
-          <div class="tab-buttons">
-            <button class="left-tab active" data-tab="projects">Projects</button>
-            <button class="left-tab" data-tab="export">Export</button>
-          </div>
-
-          <div id="tab-projects" class="tab-panel">
-            <h4>Projects</h4>
-            <div class="project-actions">
-              <button id="saveProjectLeft">Save Project</button>
-              <button id="newProjectLeft">New</button>
-            </div>
-            <div id="projectsList" class="projects-list"></div>
-          </div>
-
-          <div id="tab-export" class="tab-panel" style="display:none">
-            <h4>Export / Mix</h4>
-            <div class="export-controls">
-              <button id="startMixLeft">Start Mix</button>
-              <button id="stopMixLeft">Stop Mix</button>
-              <button id="exportAudioLeft">Export WAV</button>
-              <div id="exportStatusLeft" class="muted"></div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="panel record-left">
-        <h3>Recorder</h3>
-        <div class="record-controls-left">
-          <button id="startMicLeft">Start Mic</button>
-          <button id="stopMicLeft">Stop Mic</button>
-          <div id="recStatusLeft" class="muted"></div>
-        </div>
-        <div id="recordingsLeft" class="recordings-list"></div>
-      </div>
-
-      <div class="panel drums">
-        <div class="drum-header">Drum Pads</div>
-        <div class="pad-grid">
-          <button class="drum-pad" data-drum="kick">Kick</button>
-          <button class="drum-pad" data-drum="snare">Snare</button>
-          <button class="drum-pad" data-drum="hihat">Hi-Hat</button>
-          <button class="drum-pad" data-drum="tom">Tom</button>
-          <button class="drum-pad" data-drum="clap">Clap</button>
-          <button class="drum-pad" data-drum="ride">Ride</button>
+  <main class="lower">
+    <section class="panel">
+      <div class="ed-head">
+        <div class="ed-title"><span class="dot" id="edDot" style="--c:var(--t0);width:12px;height:12px"></span><h2 id="edTitle"></h2><span id="edSub"></span></div>
+        <div class="ed-tools">
+          <div class="seg" id="toolSeg" role="group" aria-label="Araç"><button data-tool="note" class="on">Nota</button><button data-tool="chord">Akor</button></div>
+          <select id="chordSel" class="tool-sel" aria-label="Akor türü"></select>
+          <div class="seg" id="zoomSeg" role="group" aria-label="Yakınlık"><button data-z="18">Uzak</button><button data-z="26" class="on">Orta</button><button data-z="36">Yakın</button></div>
+          <button class="mini-btn" id="btnUndo" disabled title="Ctrl+Z">Geri al</button>
+          <button class="mini-btn" id="btnScale" title="Ölçü dışı notaları en yakın ölçek sesine çeker">Ölçeğe oturt</button>
+          <button class="mini-btn" id="btnHuman" title="Vuruş şiddetlerini hafifçe oynatır">İnsanlaştır</button>
+          <button class="mini-btn" id="btnRepeat">İlk ölçüyü tekrarla</button>
+          <button class="mini-btn" id="btnClear">Temizle</button>
         </div>
       </div>
+      <div class="scroller" id="scroller">
+        <div class="stage" id="stage"><div class="labels" id="labels"></div><canvas id="grid"></canvas><div id="playhead"></div></div>
+        <div class="audiopane" id="audioPane" hidden></div>
+      </div>
+      <p class="hint" style="padding-top:10px">Davulda tıkla ve sürükle. Melodide tıkla: nota ekle, sürükle: uzat, notaya tıkla: sil. <b>Akor</b> aracı seçili ton ve ölçeğe uygun akoru tek tıkla yazar. <kbd>Boşluk</kbd> çal/durdur, <kbd>Ctrl</kbd>+<kbd>Z</kbd> geri al.</p>
     </section>
-
-    <section class="right">
-      <div class="panel arranger">
-        <div class="arranger-head">
-          <h3>Arranger</h3>
-          <label>Steps <input id="stepsInput" type="number" min="8" max="1024" value="18" /></label>
+    <aside class="side">
+      <section class="panel sidepanel">
+        <div class="ph"><h3>Kanal</h3><span class="hint-inline" id="inName"></span></div>
+        <div class="body">
+          <label class="row">Ses <select id="inInst" class="tool-sel"></select></label>
+          <label class="row" id="rowKit">Davul seti <select id="inKit" class="tool-sel"></select></label>
+          <label class="row">Pan <input id="inPan" type="range" min="-100" max="100" value="0"></label>
+          <label class="row">Filtre <input id="inCut" type="range" min="0" max="100" value="100"></label>
+          <label class="row">Sürüş <input id="inDrive" type="range" min="0" max="100" value="0"></label>
+          <label class="row">Reverb <input id="inRv" type="range" min="0" max="100" value="70"></label>
+          <label class="row">Delay <input id="inDl" type="range" min="0" max="100" value="45"></label>
+          <button class="btn" id="btnDesign">Sesi tasarla</button>
         </div>
-
-        <div id="arranger" class="arranger-grid" aria-label="Arranger grid"></div>
-
-        <div class="arranger-hint">Right-click a cell to select, then press a piano key or MIDI note to place it.</div>
-      </div>
-
-      <div class="panel piano-panel">
-        <h3>Piano</h3>
-        <div id="keyboardWrap" class="keyboard-wrap">
-          <div id="keyboard" class="keyboard" role="application" aria-label="Virtual piano"></div>
+      </section>
+      <section class="panel">
+        <div class="ph"><h3>Miks</h3></div>
+        <div class="body">
+          <canvas id="viz" aria-label="Ses spektrumu"></canvas>
+          <label class="row">Ana ses <input id="master" type="range" min="0" max="100" value="80"></label>
+          <label class="row">Reverb <input id="reverb" type="range" min="0" max="100" value="25"></label>
+          <label class="row">Delay <input id="delay" type="range" min="0" max="100" value="18"></label>
         </div>
-        <div class="piano-footer">
-          <div class="keyboard-instructions muted">Play with computer keyboard (A/W/S...) or connect a MIDI device.</div>
-          <div class="piano-controls">
-            <button id="octDown">Oct -</button>
-            <span id="octaveDisplay">0</span>
-            <button id="octUp">Oct +</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel export">
-        <h3>Export / Mix (mirror)</h3>
-        <div class="record-controls">
-          <button id="startMic">Start Mic (mix)</button>
-          <button id="stopMic">Stop Mic</button>
-          <button id="exportAudio">Export WAV</button>
-          <div id="recStatus" class="muted"></div>
-        </div>
-        <div id="recordings" class="recordings-list"></div>
-      </div>
-
-      <div class="panel info">
-        <h4>Help & Tips</h4>
-        <ul>
-          <li>Use the piano or your MIDI device to audition notes.</li>
-          <li>Right-click an arranger cell to select it, then use keyboard/MIDI/piano to set the note.</li>
-          <li>Sign up to save and load projects in your browser (localStorage demo).</li>
-        </ul>
-      </div>
-    </section>
+      </section>
+    </aside>
   </main>
 
-  <footer class="footer">For creators — <a href="https://github.com/sezg7" target="_blank">@sezg7</a></footer>
-
-  <div id="accountModal" class="modal" aria-hidden="true">
-    <div class="modal-content">
-      <button id="closeAccount" class="modal-close">✕</button>
-      <h3>Account</h3>
-      <div class="account-forms">
-        <div class="form-row"><label>Nickname <input id="modalNick" /></label></div>
-        <div class="form-row"><label>Password <input id="modalPass" type="password" /></label></div>
-        <div class="form-row form-actions">
-          <button id="modalSignUp">Sign Up</button>
-          <button id="modalSignIn">Sign In</button>
-          <button id="modalSignOut" style="display:none">Sign Out</button>
-        </div>
-      </div>
-      <div id="modalMsg" class="muted"></div>
+  <section class="panel keys">
+    <div class="ph"><h3>Piyano</h3>
+      <div class="chordnow" aria-live="off"><b id="chordName">—</b><span id="chordNotes">tuşlara bas</span></div>
+      <div class="kctl"><span id="kHint" style="color:var(--mute);font:400 12.5px var(--f-body)">Bilgisayar klavyesi: A W S E D F T G Y H U J K O L P</span>
+        <button class="mini-btn" id="octDown" aria-label="Bir oktav aşağı">Z −</button><span id="octShow">C3</span><button class="mini-btn" id="octUp" aria-label="Bir oktav yukarı">+ X</button></div>
     </div>
-  </div>
+    <div class="kwrap"><div class="kbd" id="kbd" role="application" aria-label="Sanal piyano"></div></div>
+  </section>
+</div>
 
-<script src="app.js"></script>
+<!-- ============ PARÇALAR ============ -->
+<div class="tabpanel" id="tab-parcalar" hidden>
+  <section class="panel">
+    <div class="ph"><h3>Hazır parçalar</h3><span class="hint-inline">Hepsi ayrı bölümlere (giriş, kıta, nakarat) sahip bir şarkıdır. Yükledikten sonra her notayı değiştirebilirsin. Her parçanın kendi tonu vardır. Üst bardan tonu değiştirirsen melodiler yeni tona taşınır.</span></div>
+    <div class="songs" id="songGrid"></div>
+  </section>
+  <section class="panel">
+    <div class="ph"><h3>Akor dizileri</h3><span class="hint-inline">Seçili kanala, seçili kalıba, seçili ton ve ölçekte yazılır.</span></div>
+    <div class="libopts"><label><input type="checkbox" id="optSeventh"> Dörtlü (7'li) akorlar</label><label><input type="checkbox" id="optArp"> Arpej çal</label><span class="hint-inline" id="libTarget"></span></div>
+    <div class="progs" id="progGrid"></div>
+  </section>
+  <section class="panel">
+    <div class="ph"><h3>Davul kalıpları</h3><span class="hint-inline">Davul kanalının seçili kalıbına yazılır.</span></div>
+    <div class="progs" id="drumLib"></div>
+  </section>
+</div>
+
+<!-- ============ MİKSER ============ -->
+<div class="tabpanel" id="tab-mikser" hidden>
+  <section class="panel">
+    <div class="ph"><h3>Mikser</h3><span class="hint-inline">Her kanalın sesi, panı, reverb ve delay göndermesi. Ölçerler çalarken canlı hareket eder.</span></div>
+    <div class="mixer" id="mixer"></div>
+  </section>
+</div>
+
+<!-- ============ LAB ============ -->
+<div class="tabpanel" id="tab-lab" hidden>
+  <div class="labgrid">
+    <section class="panel">
+      <div class="ph"><h3>Kayıt ve sesler</h3></div>
+      <div class="body">
+        <div class="btns"><button class="btn" id="btnMix">Mix kaydı</button><button class="btn" id="btnMic">Mikrofon</button><span class="btn filebtn">Ses yükle<input id="fileIn" type="file" accept="audio/*" multiple></span></div>
+        <div class="btns"><button class="btn primary" id="btnWav">WAV dışa aktar</button>
+          <label class="fld" style="text-transform:none;letter-spacing:0">Tekrar <select id="loops"><option>1</option><option selected>2</option><option>4</option></select></label>
+          <label class="fld" style="text-transform:none;letter-spacing:0">Klip ölçüsü <select id="clipBar"><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
+        <div class="takes" id="takes"></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="ph"><h3>Ton düzeltme</h3><span class="hint-inline" id="atKey"></span></div>
+      <div class="body">
+        <div class="ctl"><label>Kayıt</label><select id="atTake"></select></div>
+        <div class="ctl"><label>Miktar <output id="atAmtO">100%</output></label><input id="atAmt" type="range" min="0" max="100" value="100"></div>
+        <div class="ctl"><label>Hız <output id="atSpO">20 ms</output></label><input id="atSpeed" type="range" min="0" max="100" value="20"></div>
+        <p class="hint" style="padding:0">Hız düşükse ses hemen ölçeğe oturur (sert, belirgin etki). Yüksekse geçişler yumuşar. Düzeltme üst bardaki ton ve ölçeğe göre yapılır.</p>
+        <button class="btn primary" id="btnAutotune">Tonu düzelt</button>
+        <div class="prog" id="atProg" hidden><i></i></div>
+        <canvas class="plot" id="atCv" aria-label="Perde eğrisi"></canvas>
+        <p class="hint" style="padding:0">Soluk çizgi özgün perde, parlak çizgi düzeltilmiş perdedir. Yatay çizgiler ölçeğin sesleridir.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="ph"><h3>Canlı akort cihazı</h3></div>
+      <div class="body">
+        <div class="tuner"><div class="big" id="tunerNote">—</div><div class="sub" id="tunerSub">Mikrofonu aç, bir ses çıkar</div><canvas id="tunerCv" width="380" height="54"></canvas></div>
+        <button class="btn" id="btnTuner">Akort cihazını aç</button>
+      </div>
+    </section>
+  </div>
+  <section class="panel">
+    <div class="ph"><h3>Enstrüman tasarımı</h3><span class="hint-inline" id="dsFor"></span>
+      <span style="margin-left:auto;display:flex;gap:8px"><button class="mini-btn" id="btnDsTest">Dene</button><button class="mini-btn" id="btnDsReset">Hazır sese dön</button></span></div>
+    <div class="dsgrid" id="dsBox"></div>
+  </section>
+</div>
+
+<!-- ============ AYARLAR ============ -->
+<div class="tabpanel" id="tab-ayarlar" hidden>
+  <div class="setgrid">
+    <section class="panel">
+      <div class="ph"><h3>Görünüm</h3></div>
+      <div class="body">
+        <div class="setrow"><span>Tema</span><div class="seg" id="themeSeg"><button data-v="system">Sistem</button><button data-v="light">Açık</button><button data-v="dark">Koyu</button></div></div>
+        <div class="setrow"><span>Vurgu rengi</span><div class="swatches" id="swatches"></div></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="ph"><h3>Müzik</h3></div>
+      <div class="body">
+        <div class="setrow"><span>Nota adları<small>Do Re Mi mi, C D E mi</small></span><div class="seg" id="notesSeg"><button data-v="letter">C D E</button><button data-v="solfege">Do Re Mi</button></div></div>
+        <div class="setrow"><span>Referans La (A4)<small>Standart 440 Hz. Barok için 415, bazı orkestralar 442.</small></span><span><input id="a4" type="range" min="415" max="466" value="440" style="width:140px"> <b id="a4O" style="font-family:var(--f-mono)">440 Hz</b></span></div>
+        <div class="setrow"><span>Kayıtta nota hizalama<small>Çaldığın notalar en yakın adıma oturur</small></span><div class="seg" id="quantSeg"><button data-v="1">1/16</button><button data-v="2">1/8</button></div></div>
+        <div class="setrow"><span>Kayıt öncesi geri sayım</span><div class="seg" id="countSeg"><button data-v="0">Yok</button><button data-v="1">1 ölçü</button><button data-v="2">2 ölçü</button></div></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="ph"><h3>Projeler</h3></div>
+      <div class="body">
+        <div class="btns"><input type="text" id="pName" class="txt" placeholder="Proje adı" style="flex:1;min-width:140px"><button class="btn primary" id="pSave">Kaydet</button></div>
+        <div class="btns"><button class="btn" id="pNew">Boş proje</button><button class="btn" id="pDemo">Demo parçayı yükle</button></div>
+        <div class="takes" id="pList"></div>
+        <label style="font-size:12px;color:var(--mute)">Yedek (JSON)<textarea id="pJson" spellcheck="false" class="txt" style="min-height:80px;font:12px var(--f-mono);margin-top:6px"></textarea></label>
+        <div class="btns"><button class="btn" id="pCopy">JSON'u kopyala</button><button class="btn" id="pImport">JSON'dan yükle</button></div>
+        <p class="hint" style="padding:0">Projeler bu tarayıcıda saklanır. Çalışman ayrıca otomatik kaydedilir.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="ph"><h3>Veri</h3></div>
+      <div class="body">
+        <p class="hint" style="padding:0">Kayıtlı çalışmayı, projeleri ve ayarları bu tarayıcıdan siler. Geri alınamaz.</p>
+        <div class="btns"><button class="btn danger" id="btnReset">Her şeyi sıfırla</button>
+          <span class="confirm" id="resetConfirm" hidden>Emin misin? <button class="btn live" id="btnReset2">Evet, sil</button><button class="btn" id="btnReset3">Vazgeç</button></span></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="footer">sezg7music · Web Audio ile üretilen sesler, hiçbir veri sunucuya gönderilmez</div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/theory.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/library.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
